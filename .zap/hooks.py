@@ -1,6 +1,6 @@
 """ZAP packaged-scan hooks for Repo Control Center.
 
-The baseline spider resets a project-page target to the shared github.io host.
+The baseline spider resets a project-page target to the shared custom-domain host.
 Before the baseline collects alerts and writes its reports, remove alerts that
 belong to sibling Pages sites. Also remove the two explicitly accepted CSP
 sub-alerts for this static app: 10055-13 (frame-ancestors cannot be enforced
@@ -9,8 +9,8 @@ without a per-request nonce on GitHub Pages). Other 10055 sub-alerts remain
 actionable.
 """
 
-TARGET_ROOT = "https://rodri-oliveira-dev.github.io/repo-status-dashboard"
-HOST_ROOT = "https://rodri-oliveira-dev.github.io/"
+TARGET_ROOT = "https://rodrioliveira.com/repo-status-dashboard"
+HOST_ROOT = "https://rodrioliveira.com/"
 
 
 def _belongs_to_dashboard(url):
