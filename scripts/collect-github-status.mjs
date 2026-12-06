@@ -493,7 +493,10 @@ function latestDate(...values) {
 // Only normalize the exact legacy HTTPS origin; preserve all other links.
 export function canonicalPagesUrl(value) {
   return typeof value === 'string'
-    ? value.replace(/^https:\/\/rodri-oliveira-dev\.github\.io(?=\/|[?#]|$)/i, 'https://rodrioliveira.com')
+    ? value.replace(
+        /^https:\/\/rodri-oliveira-dev\.github\.io(?=\/|[?#]|$)/i,
+        'https://rodrioliveira.com',
+      )
     : value;
 }
 
