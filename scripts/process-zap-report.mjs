@@ -1,7 +1,7 @@
 import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-export const TARGET_ROOT = 'https://rodri-oliveira-dev.github.io/repo-status-dashboard';
+export const TARGET_ROOT = 'https://rodrioliveira.com/repo-status-dashboard';
 
 export const PLATFORM_MANAGED_PLUGIN_IDS = new Set([
   '10015',

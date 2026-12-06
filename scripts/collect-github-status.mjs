@@ -489,6 +489,17 @@ function latestDate(...values) {
   );
 }
 
+// The account's project Pages URLs inherit the portfolio's custom domain.
+// Only normalize the exact legacy HTTPS origin; preserve all other links.
+export function canonicalPagesUrl(value) {
+  return typeof value === 'string'
+    ? value.replace(
+        /^https:\/\/rodri-oliveira-dev\.github\.io(?=\/|[?#]|$)/i,
+        'https://rodrioliveira.com',
+      )
+    : value;
+}
+
 function deliveryFrom({ deployment, deploymentStatus, deliveryWorkflow, release, repository }) {
   if (deployment) {
     const context = [deployment.environment, deployment.description, deployment.ref]
@@ -708,7 +719,7 @@ async function enrich(repository, generatedAt) {
     fullName: repository.full_name,
     url: repository.html_url,
     description: repository.description,
-    homepage: repository.homepage || null,
+    homepage: canonicalPagesUrl(repository.homepage) || null,
     language: repository.language,
     topics: repository.topics ?? [],
     fork: false,
@@ -757,7 +768,7 @@ async function enrich(repository, generatedAt) {
     deliveryStatus: delivery.status,
     deliveryVersion: delivery.version,
     deliveryDate: delivery.date,
-    deliveryUrl: delivery.url,
+    deliveryUrl: canonicalPagesUrl(delivery.url),
     latestRelease: release?.tag_name ?? null,
     latestReleaseDate: release?.published_at ?? release?.created_at ?? null,
     latestReleaseUrl: release?.html_url ?? null,
@@ -818,7 +829,7 @@ function fallbackRepository(repository, generatedAt = Date.now()) {
     fullName: repository.full_name,
     url: repository.html_url,
     description: repository.description,
-    homepage: repository.homepage || null,
+    homepage: canonicalPagesUrl(repository.homepage) || null,
     language: repository.language,
     topics: repository.topics ?? [],
     fork: false,

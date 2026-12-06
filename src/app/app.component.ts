@@ -9,7 +9,7 @@ import { ThemeService } from './core/services/theme.service';
     <header class="app-header">
       <a
         class="brand"
-        href="https://rodri-oliveira-dev.github.io/"
+        href="https://rodrioliveira.com/"
         title="Rodrigo de Oliveira — personal site"
       >
         <span class="brand-mark" aria-hidden="true">RC</span>

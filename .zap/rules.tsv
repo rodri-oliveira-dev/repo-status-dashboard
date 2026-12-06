@@ -1,9 +1,9 @@
 # OWASP ZAP baseline rules for Repo Control Center
 #
 # The packaged baseline spider normalizes a project-page target back to the
-# github.io host root. Keep the supported spider behavior, but discard alerts
+# custom-domain host root. Keep the supported spider behavior, but discard alerts
 # that do not belong to this project from the actionable report.
-*	OUTOFSCOPE	^(?!https://rodri-oliveira-dev\.github\.io/repo-status-dashboard(?:/|$)).*
+*	OUTOFSCOPE	^(?!https://rodrioliveira\.com/repo-status-dashboard(?:/|$)).*
 
 # GitHub Pages controls the response headers and edge caching below. Reclassify
 # only hosting-layer findings as INFO; application-controlled findings remain

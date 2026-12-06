@@ -14,7 +14,7 @@ O Repo Control Center é um dashboard operacional, somente leitura, para os repo
 pertencentes a [rodri-oliveira-dev](https://github.com/rodri-oliveira-dev). Ele consolida sinais de
 build, delivery, release, atividade, segurança, pacotes e health em uma única visão de portfólio.
 
-**[Dashboard publicado](https://rodri-oliveira-dev.github.io/repo-status-dashboard/)**
+**[Dashboard publicado](https://rodrioliveira.com/repo-status-dashboard/)**
 
 A aplicação não possui backend permanente. O GitHub Actions executa um collector em Node.js, gera
 um snapshot JSON estático e publica uma SPA Angular no GitHub Pages. As credenciais permanecem no
@@ -395,7 +395,7 @@ imutável.
 As rotas usam hash, por exemplo <code>#/repository/repo-status-dashboard</code>, então um refresh
 direto não exige rewrites no servidor. A URL canônica indexável é:
 
-<https://rodri-oliveira-dev.github.io/repo-status-dashboard/>
+<https://rodrioliveira.com/repo-status-dashboard/>
 
 As demais automações incluem:
 

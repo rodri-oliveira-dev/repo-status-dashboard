@@ -1,13 +1,13 @@
 # OWASP ZAP configuration
 
-The dashboard is hosted under the shared `rodri-oliveira-dev.github.io` origin.
+The dashboard is hosted under the shared `rodrioliveira.com` origin.
 
 The packaged ZAP baseline script normalizes a target with a path back to the host root before starting the traditional spider. Because of that behavior, a ZAP context that includes only `/repo-status-dashboard/**` cannot be used as the spider context: the normalized host-root seed would be outside that context and the scan would fail with `URL_NOT_IN_CONTEXT`.
 
 Instead, `rules.tsv` uses a global `OUTOFSCOPE` expression to discard alerts whose URL is not under:
 
 ```text
-https://rodri-oliveira-dev.github.io/repo-status-dashboard/**
+https://rodrioliveira.com/repo-status-dashboard/**
 ```
 
 This keeps the baseline spider compatible with the packaged action while ensuring that findings from the personal site and sibling GitHub Pages applications are excluded from this repository's actionable report.

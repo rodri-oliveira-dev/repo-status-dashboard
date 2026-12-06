@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  canonicalPagesUrl,
   collectRepositoryStructure,
   nextGithubPath,
   shouldIncludeRepository,
@@ -78,5 +79,27 @@ describe('repository structure collection', () => {
     assert.equal(result.available, true);
     assert.deepEqual(result.tree, []);
     assert.deepEqual(result.evidence, { paths: [], files: [], projectFiles: [] });
+  });
+});
+
+describe('canonical Pages URLs', () => {
+  it('normalizes only the exact legacy origin and preserves paths, query and fragments', () => {
+    assert.equal(
+      canonicalPagesUrl('https://rodri-oliveira-dev.github.io/project/?a=1#readme'),
+      'https://rodrioliveira.com/project/?a=1#readme',
+    );
+    assert.equal(
+      canonicalPagesUrl('https://rodri-oliveira-dev.github.io'),
+      'https://rodrioliveira.com',
+    );
+    assert.equal(
+      canonicalPagesUrl('https://rodri-oliveira-dev.github.io.example.com/'),
+      'https://rodri-oliveira-dev.github.io.example.com/',
+    );
+    assert.equal(
+      canonicalPagesUrl('https://github.com/rodri-oliveira-dev/rodri-oliveira-dev.github.io'),
+      'https://github.com/rodri-oliveira-dev/rodri-oliveira-dev.github.io',
+    );
+    assert.equal(canonicalPagesUrl(null), null);
   });
 });
