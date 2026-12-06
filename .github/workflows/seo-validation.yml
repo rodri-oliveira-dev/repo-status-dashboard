@@ -53,14 +53,25 @@ jobs:
               if fragment not in html:
                   raise SystemExit(f"Missing SEO metadata: {fragment}")
 
-          canonical = "https://rodri-oliveira-dev.github.io/repo-status-dashboard/"
+          canonical = "https://rodrioliveira.com/repo-status-dashboard/"
           if f'href="{canonical}"' not in html:
               raise SystemExit("Canonical URL is missing or incorrect.")
           if f'content="{canonical}"' not in html:
               raise SystemExit("Open Graph URL is missing or incorrect.")
 
-          if 'href="https://rodri-oliveira-dev.github.io/"' not in app:
+          if 'href="https://rodrioliveira.com/"' not in app:
               raise SystemExit("Dashboard brand must link to the personal site.")
+
+          image = "https://rodrioliveira.com/assets/social/rodrigo-de-oliveira-og.webp"
+          for attribute, tag, expected in (
+              ("property", "og:url", canonical),
+              ("property", "og:image", image),
+              ("name", "twitter:image", image),
+          ):
+              if not re.search(rf'<meta\s+{attribute}="{re.escape(tag)}"\s+content="{re.escape(expected)}"\s*/?>', html):
+                  raise SystemExit(f"Unexpected {tag} URL.")
+          if not re.search(r'<link\s+rel="author"\s+href="https://rodrioliveira\.com/"\s*/?>', html):
+              raise SystemExit("Author link must use the canonical portfolio URL.")
 
           match = re.search(
               r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>',
@@ -76,6 +87,19 @@ jobs:
           for required_type in ("WebSite", "WebApplication", "Person"):
               if required_type not in types:
                   raise SystemExit(f"{required_type} structured data missing.")
+
+          nodes = {node.get("@type"): node for node in graph if isinstance(node, dict)}
+          person = "https://rodrioliveira.com/#person"
+          for kind, expected_url, expected_id in (
+              ("WebSite", canonical, canonical + "#website"),
+              ("WebApplication", canonical, canonical + "#application"),
+              ("Person", "https://rodrioliveira.com/", person),
+          ):
+              node = nodes[kind]
+              if node.get("url") != expected_url or node.get("@id") != expected_id:
+                  raise SystemExit(f"Unexpected {kind} structured data URL or ID.")
+          if nodes["WebSite"].get("publisher", {}).get("@id") != person or nodes["WebApplication"].get("author", {}).get("@id") != person:
+              raise SystemExit("Structured data author/publisher ID is incorrect.")
 
           root = ET.parse(sitemap).getroot()
           namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
