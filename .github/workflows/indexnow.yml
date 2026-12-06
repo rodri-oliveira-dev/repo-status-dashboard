@@ -26,10 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      SITE_HOST: rodri-oliveira-dev.github.io
-      SITE_URL: https://rodri-oliveira-dev.github.io/repo-status-dashboard/
+      SITE_HOST: rodrioliveira.com
+      SITE_URL: https://rodrioliveira.com/repo-status-dashboard/
       INDEXNOW_KEY: 1e7dfc65bd806e29edef5985f15cdb79
-      INDEXNOW_KEY_LOCATION: https://rodri-oliveira-dev.github.io/1e7dfc65bd806e29edef5985f15cdb79.txt
+      INDEXNOW_KEY_LOCATION: https://rodrioliveira.com/1e7dfc65bd806e29edef5985f15cdb79.txt
 
     steps:
       - name: Wait for published dashboard
@@ -87,6 +87,6 @@ jobs:
             echo "# IndexNow"
             echo
             echo "- **URL:** ${SITE_URL}"
-            echo "- **Host ownership:** shared with the personal GitHub Pages site"
+            echo "- **Host ownership:** shared custom domain with the personal site"
             echo "- **Endpoint:** https://api.indexnow.org/indexnow"
           } >> "$GITHUB_STEP_SUMMARY"
