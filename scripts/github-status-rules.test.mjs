@@ -412,6 +412,7 @@ const run = (name, updated_at, extra = {}) => ({
 });
 
 describe('build workflow selection', () => {
+  const now = Date.parse('2026-10-03T10:00:00Z');
   it('selects the newest relevant CI workflow', () => {
     const result = selectBuildWorkflow([
       run('CI', '2026-10-01T10:00:00Z'),
@@ -492,14 +493,17 @@ describe('build workflow selection', () => {
     });
     assert.equal(selectBuildWorkflow([passingMain, failingPullRequest], {}, 'trunk'), passingMain);
     assert.equal(
-      calculateHealth({
-        archived: false,
-        buildStatus: mapWorkflowStatus(
-          selectBuildWorkflow([passingMain, failingPullRequest], {}, 'trunk'),
-        ),
-        deliveryStatus: 'none',
-        lastActivityDate: passingMain.updated_at,
-      }),
+      calculateHealth(
+        {
+          archived: false,
+          buildStatus: mapWorkflowStatus(
+            selectBuildWorkflow([passingMain, failingPullRequest], {}, 'trunk'),
+          ),
+          deliveryStatus: 'none',
+          lastActivityDate: passingMain.updated_at,
+        },
+        now,
+      ),
       'healthy',
     );
 
@@ -507,14 +511,17 @@ describe('build workflow selection', () => {
     const passingPullRequest = { ...failingPullRequest, conclusion: 'success' };
     assert.equal(selectBuildWorkflow([failingMain, passingPullRequest], {}, 'trunk'), failingMain);
     assert.equal(
-      calculateHealth({
-        archived: false,
-        buildStatus: mapWorkflowStatus(
-          selectBuildWorkflow([failingMain, passingPullRequest], {}, 'trunk'),
-        ),
-        deliveryStatus: 'none',
-        lastActivityDate: failingMain.updated_at,
-      }),
+      calculateHealth(
+        {
+          archived: false,
+          buildStatus: mapWorkflowStatus(
+            selectBuildWorkflow([failingMain, passingPullRequest], {}, 'trunk'),
+          ),
+          deliveryStatus: 'none',
+          lastActivityDate: failingMain.updated_at,
+        },
+        now,
+      ),
       'failed',
     );
   });
@@ -528,12 +535,15 @@ describe('build workflow selection', () => {
     assert.equal(build, null);
     assert.equal(mapWorkflowStatus(build), 'unknown');
     assert.equal(
-      calculateHealth({
-        archived: false,
-        buildStatus: mapWorkflowStatus(build),
-        deliveryStatus: 'none',
-        lastActivityDate: '2026-10-02T10:00:00Z',
-      }),
+      calculateHealth(
+        {
+          archived: false,
+          buildStatus: mapWorkflowStatus(build),
+          deliveryStatus: 'none',
+          lastActivityDate: '2026-10-02T10:00:00Z',
+        },
+        now,
+      ),
       'unknown',
     );
   });
